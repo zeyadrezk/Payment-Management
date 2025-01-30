@@ -13,8 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function (): void {
-            Route::middleware('api')
-                ->prefix('api/v1')
+            Route::prefix('api/v1')
+                ->middleware('api')
                 ->name('api.v1.')
                 ->group(base_path('routes/api/v1.php'));
         },
@@ -46,6 +46,6 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $exceptions->render(fn (Exception $e) => ApiResponse::error(
             $e->getMessage(),
-            (int) config('app.debug')
+            Response::HTTP_INTERNAL_SERVER_ERROR
         ));
     })->create();
