@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\OrderStatus;
-use App\Enums\PaymentGateway;
-use Database\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -30,8 +28,8 @@ class Order extends Model
     protected function totalAmount()
     {
         return Attribute::make(
-            get: fn(int $value): int|float => $value / 100,
-            set: fn(float $value): int => (int)($value * 100),
+            get: fn (int $value): int|float => $value / 100,
+            set: fn (float $value): int => (int) ($value * 100),
         );
     }
 
@@ -51,7 +49,7 @@ class Order extends Model
         $this->save();
     }
 
-    public function payments() : HasMany
+    public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
     }
