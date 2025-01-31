@@ -25,7 +25,7 @@ class Order extends Model
         'status' => OrderStatus::class,
     ];
 
-    protected function totalAmount()
+    protected function totalAmount() :Attribute
     {
         return Attribute::make(
             get: fn (int $value): int|float => $value / 100,

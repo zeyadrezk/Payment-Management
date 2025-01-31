@@ -24,7 +24,7 @@ class OrderItem extends Model
         'subtotal',
     ];
 
-    protected function price()
+    protected function price() :Attribute
     {
         return Attribute::make(
             get: fn (int $value): int|float => $value / 100,
@@ -32,7 +32,7 @@ class OrderItem extends Model
         );
     }
 
-    protected function subtotal()
+    protected function subtotal() :Attribute
     {
         return Attribute::make(
             get: fn (int $value): int|float => $value / 100,
