@@ -43,7 +43,7 @@ class OrderController extends Controller
         return ApiResponse::success(OrderResource::collection($orders));
     }
 
-    public function store(StoreOrderRequest $request)
+    public function store(StoreOrderRequest $request): JsonResponse
     {
         $order = $this->orderService->createOrder(
             auth()->id(),
@@ -57,7 +57,7 @@ class OrderController extends Controller
         );
     }
 
-    public function show(Order $order)
+    public function show(Order $order): JsonResponse
     {
         if ($order->user_id !== auth()->id()) {
             return ApiResponse::error(
@@ -71,7 +71,7 @@ class OrderController extends Controller
         return ApiResponse::success(OrderResource::make($order));
     }
 
-    public function update(UpdateOrderRequest $request, Order $order)
+    public function update(UpdateOrderRequest $request, Order $order): JsonResponse
     {
         if ($order->user_id !== auth()->id()) {
             return ApiResponse::error(

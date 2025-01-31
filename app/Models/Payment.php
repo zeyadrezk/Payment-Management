@@ -35,7 +35,7 @@ class Payment extends Model
         'paid_at' => 'datetime',
     ];
 
-    protected function amount()
+    protected function amount(): Attribute
     {
         return Attribute::make(
             get: fn (int $value): int|float => $value / 100,
@@ -43,7 +43,7 @@ class Payment extends Model
         );
     }
 
-    protected function amountRefunded()
+    protected function amountRefunded(): Attribute
     {
         return Attribute::make(
             get: fn (?int $value): int|float => $value ? $value / 100 : 0,
@@ -51,11 +51,17 @@ class Payment extends Model
         );
     }
 
+    /**
+     * @return BelongsTo<Order, $this>
+     */
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);
     }
 
+    /**
+     * @return HasMany<PaymentTransaction, $this>
+     */
     public function transactions(): HasMany
     {
         return $this->hasMany(PaymentTransaction::class);
