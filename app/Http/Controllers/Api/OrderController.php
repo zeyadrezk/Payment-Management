@@ -59,11 +59,8 @@ class OrderController extends Controller
 
     public function show(Order $order): JsonResponse
     {
-        if ($order->user_id !== auth()->id()) {
-            return ApiResponse::error(
-                'This action is unauthorized.',
-                Response::HTTP_FORBIDDEN
-            );
+        if ($this->canViewOrder($order) instanceof JsonResponse) {
+            return $this->canViewOrder($order);
         }
 
         $order->load(['orderItems.product']);
@@ -73,11 +70,8 @@ class OrderController extends Controller
 
     public function update(UpdateOrderRequest $request, Order $order): JsonResponse
     {
-        if ($order->user_id !== auth()->id()) {
-            return ApiResponse::error(
-                'This action is unauthorized.',
-                Response::HTTP_FORBIDDEN
-            );
+        if ($this->canViewOrder($order) instanceof JsonResponse) {
+            return $this->canViewOrder($order);
         }
 
         $updatedOrder = $this->orderService->updateOrder($order, $request->validated());
@@ -100,5 +94,17 @@ class OrderController extends Controller
         $this->orderService->deleteOrder($order);
 
         return ApiResponse::success(message: 'Order deleted successfully');
+    }
+
+    private function canViewOrder(Order $order): ?JsonResponse
+    {
+        if ($order->user_id !== auth()->id()) {
+            return ApiResponse::error(
+                'This action is unauthorized.',
+                Response::HTTP_FORBIDDEN
+            );
+        }
+
+        return null;
     }
 }
