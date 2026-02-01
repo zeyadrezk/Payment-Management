@@ -62,4 +62,3 @@ it('processes refund successfully', function (): void {
         ->and($result['message'])->toBe('Refund processed successfully via Paymob')
         ->and($result['processed_at'])->toBeString();
 });
-

@@ -61,4 +61,3 @@ it('generates unique transaction IDs', function (): void {
     expect($result1['transaction_id'])
         ->not->toBe($result2['transaction_id']);
 });
-
