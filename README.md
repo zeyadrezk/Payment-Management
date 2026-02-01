@@ -31,4 +31,5 @@ The project is designed to easily add new payment gateways using Strategy and Fa
 ## Note
 - The project is formatted using **Pint** for code quality and consistency.
 - The project uses **Rector** for automatic refactoring.
-- Used pest for unit test and feature test .
+- Used pest for unit test and feature test.
+- there is 2 scripts for code quality  `composer fix ` , `composer ci` and to run tests 
