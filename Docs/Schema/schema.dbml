@@ -1,0 +1,85 @@
+Table users {
+  id int [pk, increment]
+  name varchar [not null]
+  email varchar [not null, unique]
+  password varchar [not null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table products {
+  id int [pk, increment]
+  name varchar [not null]
+  price int [not null, default: 0] // stored in cents
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table orders {
+  id int [pk, increment]
+  user_id int [not null]
+  status varchar [not null, default: 'pending'] // pending | confirmed | cancelled
+  total_amount int [not null, default: 0] // stored in cents
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table order_items {
+  id int [pk, increment]
+  order_id int [not null]
+  product_id int [not null]
+  price int [not null] // stored in cents
+  quantity int [not null]
+  subtotal int [not null] // stored in cents
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table payments {
+  id int [pk, increment]
+  order_id int [not null]
+  amount int [not null] // stored in cents
+  currency varchar(3) [not null, default: 'USD'] // EGP | USD | EUR | GBP | KWD | SAR | AED
+  payment_method varchar [not null] // visa | bank_transfer | cash_on_delivery
+  status varchar [not null, default: 'pending'] // pending | processing | completed | successful | failed | refunded  | cancelled
+  amount_refunded int [not null, default: 0] // stored in cents
+  paid_at timestamp [null]
+  failure_reason varchar [null]
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (order_id, status)
+  }
+}
+
+Table payment_transactions {
+  id int [pk, increment]
+  payment_id int [not null]
+  transaction_type varchar [not null] // authorize | capture | charge | refund | void
+  payment_gateway varchar [not null] // stripe | paypal | paymob
+  amount int [not null] // stored in cents
+  gateway_transaction_id varchar [null, unique]
+  status varchar [not null] // pending | success | failed
+  gateway_status varchar [null]
+  gateway_response json [null]
+  failure_reason varchar [null]
+  processed_at timestamp [null]
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (payment_id, transaction_type)
+    gateway_transaction_id
+  }
+}
+
+/* =====================
+   Relationships
+   ===================== */
+
+Ref: orders.user_id > users.id [delete: cascade]
+Ref: order_items.order_id > orders.id [delete: cascade]
+Ref: order_items.product_id > products.id [delete: cascade]
+Ref: payments.order_id > orders.id [delete: cascade]
+Ref: payment_transactions.payment_id > payments.id [delete: cascade]
